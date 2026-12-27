@@ -23,6 +23,7 @@ dev = [
     "pytest-cov",
     "black",
     "pylint",
+    "pysayme>=0.15",
 ]
 
 [project.scripts]
@@ -38,3 +39,9 @@ target-version = ["py312"]
 max-args = 10
 max-positional-arguments = 10
 max-locals = 25
+
+[tool.pysayme]
+roots = ["pic2iq", "tests"]
+strict-roots = true
+strict-reasons = true
+vectorize = true

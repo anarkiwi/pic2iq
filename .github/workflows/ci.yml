@@ -28,4 +28,10 @@ jobs:
       - run: pip install -e .[dev]
       - run: black --check .
       - run: pylint pic2iq tests
-      - run: pytest -n auto --cov=pic2iq --cov-report=term-missing --cov-fail-under=85
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
+      - run: pysayme check --behaviour
+      - run: pytest -n auto -p no:pysayme --cov=pic2iq --cov-report=term-missing --cov-fail-under=85
